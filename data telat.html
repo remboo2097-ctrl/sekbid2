@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jager Siswa</title>
+  <style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #f4f4f4;
+    font-family: sans-serif;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    height: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  select, input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+  button {
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #btnSimpan {
+    background-color: #28a745;
+    color: white;
+    border: none;
+  }
+
+  #btnKirim {
+    background-color: #007bff;
+    color: white;
+    border: none;
+  }
+
+  .list {
+    white-space: pre-wrap;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .nama-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin: 4px 0;
+  }
+
+  .hapus-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    width: 50px;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-size: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Jager Siswa</h2>
+    <label for="kelas">Pilih Kelas:</label>
+    <select id="kelas">
+      <option value="">-- Pilih Kelas --</option>
+      <optgroup label="10">
+        <option value="X TJKT 1">X TJKT 1</option>
+        <option value="X TJKT 2">X TJKT 2</option>
+        <option value="X TJKT 3">X TJKT 3</option>
+        <option value="X MPLB 1">X MPLB 1</option>
+        <option value="X MPLB 2">X MPLB 2</option>
+        <option value="X MPLB 3">X MPLB 3</option>
+        <option value="X AKL">X AKL</option>
+        <option value="X TO 1">X TO 1</option>
+        <option value="X TO 2">X TO 2</option>
+        <option value="X TO 3">X TO 3</option>
+      </optgroup>
+      <optgroup label="11">
+        <option value="XI TKJ 1">XI TKJ 1</option>
+        <option value="XI TKJ 2">XI TKJ 2</option>
+        <option value="XI TKJ 3">XI TKJ 3</option>
+        <option value="XI TKJ 4">XI TKJ 4</option>
+        <option value="XI MP 1">XI MP 1</option>
+        <option value="XI MP 2">XI MP 2</option>
+        <option value="XI MP 3">XI MP 3</option>
+        <option value="XI AKL">XI AKL</option>
+        <option value="XI TO 1">XI TO 1</option>
+        <option value="XI TO 2">XI TO 2</option>
+        <option value="XI TO 3">XI TO 3</option>
+      </optgroup>
+      <optgroup label="12">
+        <option value="XII TKJ 1">XII TKJ 1</option>
+        <option value="XII TKJ 2">XII TKJ 2</option>
+        <option value="XII TKJ 3">XII TKJ 3</option>
+        <option value="XII TKJ 4">XII TKJ 4</option>
+        <option value="XII TKJ 5">XII TKJ 5</option>
+        <option value="XII MP 1">XII MP 1</option>
+        <option value="XII MP 2">XII MP 2</option>
+        <option value="XII MP 3">XII MP 3</option>
+        <option value="XII AKL">XII AKL</option>
+        <option value="XII TSM 1">XII TSM 1</option>
+        <option value="XII TSM 2">XII TSM 2</option>
+        <option value="XII TSM 3">XII TSM 3</option>
+      </optgroup>
+    </select>
+
+    <label for="nama">Nama Siswa:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama siswa">
+
+    <button id="btnSimpan" onclick="tambahData()">Simpan Data</button>
+    <button id="btnKirim" onclick="kirimSemua()">Kirim via WhatsApp</button>
+
+    <div class="list" id="output">Belum ada data.</div>
+  </div>
+
+  <script>
+  const dataKelas = {};
+
+  function tambahData() {
+    const kelas = document.getElementById('kelas').value;
+    const nama = document.getElementById('nama').value.trim();
+
+    if (!kelas || !nama) {
+      alert("Isi nama dan pilih kelas terlebih dahulu!");
+      return;
+    }
+
+    if (!dataKelas[kelas]) {
+      dataKelas[kelas] = [];
+    }
+
+    dataKelas[kelas].push(nama);
+    document.getElementById('nama').value = "";
+
+    updateList();
+  }
+
+  function updateList() {
+    const out = document.getElementById('output');
+    out.innerHTML = '';
+
+    const sorted = Object.keys(dataKelas).sort((a, b) => a.localeCompare(b));
+    if (sorted.length === 0) {
+      out.textContent = "Belum ada data.";
+      return;
+    }
+
+    sorted.forEach(kelas => {
+      const divKelas = document.createElement('div');
+      divKelas.innerHTML = `<strong>${kelas}</strong>`;
+      dataKelas[kelas].forEach((nama, idx) => {
+        const p = document.createElement('p');
+
+        const container = document.createElement('div');
+        container.className = 'nama-item';
+
+        const teks = document.createElement('span');
+teks.textContent = `${idx + 1}. ${nama}`;
+
+const tombol = document.createElement('button');
+tombol.textContent = 'Hapus';
+tombol.className = 'hapus-btn';
+tombol.onclick = () => hapusData(kelas, idx);
+
+container.appendChild(teks);
+container.appendChild(tombol);
+divKelas.appendChild(container);
+
+        divKelas.appendChild(p);
+      });
+      out.appendChild(divKelas);
+    });
+  }
+
+  function hapusData(kelas, index) {
+    if (confirm("Yakin ingin menghapus nama ini?")) {
+      dataKelas[kelas].splice(index, 1);
+      if (dataKelas[kelas].length === 0) {
+        delete dataKelas[kelas];
+      }
+      updateList();
+    }
+  }
+
+  function kirimSemua() {
+    let pesan = "📋 *Daftar Jager Hari Ini*%0A%0A";
+    const sorted = Object.keys(dataKelas).sort((a, b) => a.localeCompare(b));
+    
+    sorted.forEach(kelas => {
+      pesan += `📌 ${kelas}%0A`;
+      dataKelas[kelas].forEach((nama, idx) => {
+        pesan += `${idx + 1}. ${nama}%0A`;
+      });
+      pesan += `%0A`;
+    });
+
+    const nomorWa = "6283844641151"; // Ganti nomor admin di sini
+    const url = `https://wa.me/${nomorWa}?text=${pesan}`;
+    window.open(url, '_blank');
+  }
+  </script>
+</body>
+</html>
